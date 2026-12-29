@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Wedding Colour Palette Generator | The Resourceful Bride</title>
+  <meta name="description" content="Pick your starting colour and an aesthetic, and get a complete wedding palette with a clear role for each colour. Or browse 121 curated palettes. Free, no signup needed." />
+  <link rel="canonical" href="https://palette.theresourcefulbride.com/" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Resourceful Bride" />
+  <meta property="og:title" content="Wedding Colour Palette Generator" />
+  <meta property="og:description" content="Pick your starting colour and an aesthetic, and get a complete wedding palette with a clear role for each colour. Free, no signup needed." />
+  <meta property="og:url" content="https://palette.theresourcefulbride.com/" />
+  <meta property="og:image" content="https://palette.theresourcefulbride.com/link-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     /* Self-hosted fonts (privacy: no visitor data flows to Google for these) */
     @font-face { font-family: 'Baskervville'; src: url('fonts/Baskervville-VariableFont_wght.ttf') format('truetype'); font-weight: 400 700; font-style: normal; font-display: swap; }
@@ -60,6 +73,8 @@
     .share-btn:hover { background: var(--forest); color: var(--cream); }
     .brand-link { color: inherit; text-decoration: none; }
     .brand-link:hover { text-decoration: underline; }
+    .brand-eyebrow .brand-link { border-bottom: 1px solid rgba(212,175,55,0.55); padding-bottom: 2px; }
+    .brand-eyebrow .brand-link:hover { text-decoration: none; border-bottom-color: var(--gold-light); }
     .hex-input, .hex-pill-code, .p-hex-label { font-family: 'DM Mono', ui-monospace, 'SF Mono', monospace; }
 
     .palette-result { display: none; }
@@ -127,7 +142,7 @@
       .p-swatch { min-height: 78px; }
       .card-strip { height: 58px; }
       .p-legend-cell { font-size: 0.42rem; letter-spacing: 0; padding: 6px 2px; }
-      .hex-input { flex: 1; min-width: 0; }
+      .hex-input { flex: 1 1 calc(100% - 60px); min-width: 0; }
       .shuffle-btn { margin-left: 0; flex: 1; }
       .reset-btn { flex: 1; margin-left: 0; }
       .hex-pill { padding: 5px 8px; gap: 6px; }
@@ -189,6 +204,7 @@
       text-decoration: none;
       transition: all 0.2s;
     }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     .cta-btn:hover { background: var(--gold-light); color: var(--forest); }
 
     /* POP-UP */
@@ -261,6 +277,8 @@
     .popup-btn:hover { background: #1e291d; }
     .popup-dismiss {
       display: block;
+      margin: 0 auto;
+      font-family: inherit;
       font-size: 0.66rem;
       color: var(--muted);
       letter-spacing: 0.08em;
@@ -330,7 +348,7 @@
 <body>
 
 <header>
-  <div class="brand-eyebrow"><a href="https://theresourcefulbride.subscribepage.io/" target="_blank" rel="noopener noreferrer" class="brand-link">The Resourceful Bride</a></div>
+  <div class="brand-eyebrow"><a href="https://www.theresourcefulbride.com/" target="_blank" rel="noopener noreferrer" class="brand-link">The Resourceful Bride</a></div>
   <h1><a href="#" class="brand-link" onclick="resetTool();return false;" title="Back to the start">Wedding Colour<br>Palette Generator</a></h1>
   <div class="header-sub">Built from 300+ real wedding palettes · 2026 &amp; 2027 trends and timeless classics</div>
   <div class="gold-line"></div>
@@ -440,12 +458,16 @@
 <div class="cta-banner">
   <div class="cta-banner-eyebrow">From The Resourceful Bride</div>
   <div class="cta-banner-text">I hope you love your palette.<br>The colours are just the beginning.</div>
-  <div class="cta-banner-sub">If you are in the thick of planning and want hands-on support, the Bridal AI Power Hour is a private one-hour session where we tackle your biggest planning headache together. You leave with a working result for your own wedding.</div>
-  <a class="cta-btn" href="https://payhip.com/TheResourcefulBride" target="_blank" rel="noopener noreferrer">Book your Power Hour</a>
+  <div class="cta-banner-sub">If you are in the thick of planning and want hands-on support, the Bridal AI Power Hour is a private one-hour session where we tackle your biggest planning headache together. You leave with a working system you can keep using.</div>
+  <div class="cta-row">
+    <a class="cta-btn" href="https://book.theresourcefulbride.com/b/power-hour" target="_blank" rel="noopener noreferrer">Book your Power Hour</a>
+    <a class="cta-btn" href="https://www.theresourcefulbride.com/" target="_blank" rel="noopener noreferrer">Visit my website</a>
+  </div>
 </div>
 
 <footer>
-  <div><a href="https://theresourcefulbride.subscribepage.io/" target="_blank" rel="noopener noreferrer" class="brand-link"><strong>The Resourceful Bride</strong></a> · <a href="https://www.instagram.com/theresourcefulbride" target="_blank" rel="noopener noreferrer">@theresourcefulbride</a></div>
+  <div><a href="https://www.theresourcefulbride.com/" target="_blank" rel="noopener noreferrer" class="brand-link"><strong>The Resourceful Bride</strong></a> · <a href="https://www.instagram.com/theresourcefulbride" target="_blank" rel="noopener noreferrer">@theresourcefulbride</a></div>
+  <div style="margin-top:10px;"><a href="https://www.theresourcefulbride.com/privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></div>
   <div style="margin-top:10px;font-size:0.65rem;opacity:0.6;">© 2026 The Resourceful Bride. All rights reserved.</div>
 </footer>
 
@@ -455,8 +477,8 @@
     <button class="popup-close" onclick="dismissPopup()" aria-label="Close">×</button>
     <div class="popup-eyebrow">The Resourceful Bride</div>
     <div class="popup-title">I hope you love your palette.<br>This is just one of the tools I've built for brides.</div>
-    <div class="popup-body">You can find the link to my free trilingual photo bingo templates, the free guide and the waitlist for my upcoming ebook on my website. No AI experience needed.</div>
-    <a class="popup-btn" href="https://theresourcefulbride.subscribepage.io/" target="_blank" rel="noopener noreferrer">Explore all tools</a>
+    <div class="popup-body">On my website you will find my ebook, which helps you plan your wedding using an AI assistant, and a free trilingual photo bingo for your guests. No AI experience needed.</div>
+    <a class="popup-btn" href="https://www.theresourcefulbride.com/" target="_blank" rel="noopener noreferrer">Visit my website</a>
     <button class="popup-dismiss" onclick="dismissPopup()">No thanks, just the palette</button>
   </div>
 </div>
