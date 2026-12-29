@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- Tells the browser: run only the scripts of this site, and do not let them contact any server. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Générateur de palettes de mariage · The Resourceful Bride</title>
+<meta name="description" content="Générateur gratuit de palettes de mariage. Partez d’une couleur que vous aimez ou choisissez l’une des 121 palettes de ma sélection, et découvrez-la sur une table dressée. Sans inscription.">
+<link rel="alternate" hreflang="en" href="https://palette.theresourcefulbride.com/">
+<link rel="alternate" hreflang="fr" href="https://palette.theresourcefulbride.com/fr/">
+<link rel="alternate" hreflang="de" href="https://palette.theresourcefulbride.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://palette.theresourcefulbride.com/">
+<link rel="canonical" href="https://palette.theresourcefulbride.com/fr/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="The Resourceful Bride">
+<meta property="og:title" content="Le générateur de palettes de mariage">
+<meta property="og:description" content="Générateur gratuit de palettes de mariage. Partez d’une couleur que vous aimez ou choisissez l’une des 121 palettes de ma sélection, et découvrez-la sur une table dressée. Sans inscription.">
+<meta property="og:url" content="https://palette.theresourcefulbride.com/fr/">
+<meta property="og:image" content="https://palette.theresourcefulbride.com/images/link-preview-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/libre-baskerville-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../style.css?my8viu8n">
+</head>
+<body id="top" data-url="https://palette.theresourcefulbride.com/fr/">
+
+<header>
+  <div class="bar">
+    <a class="wordmark" href="https://www.theresourcefulbride.com/fr/" aria-label="The Resourceful Bride, retour au site">The Resourceful Bride</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Navigation principale">
+      <a href="https://www.theresourcefulbride.com/fr/#templates">Modèles</a>
+      <a href="https://www.theresourcefulbride.com/fr/#powerhour">Power Hour</a>
+      <a href="#top" aria-current="page">Palettes</a>
+      <a href="https://www.theresourcefulbride.com/fr/#bingo">Bingo photo</a>
+      <a href="https://www.etsy.com/shop/ResourcefulBrides" target="_blank" rel="noopener">Etsy</a>
+      <a href="https://www.theresourcefulbride.com/fr/#about">À propos</a>
+      <span class="lang"><a href="../" lang="en" aria-label="English">EN</a><span aria-current="true">FR</span><a href="../de/" lang="de" aria-label="Deutsch">DE</a></span>
+      <a class="btn" href="https://www.theresourcefulbride.com/fr/#ebook">Obtenir le guide</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="label">Un outil gratuit de <a href="https://www.theresourcefulbride.com/fr/">The Resourceful Bride</a></p>
+    <h1>Le générateur de palettes de mariage</h1>
+    <div class="rule"></div>
+    <p>Partez d’une couleur que vous aimez ou choisissez l’une des 121 palettes de ma sélection. La table vous montre l’effet que les couleurs font ensemble.</p>
+  </section>
+
+  <section class="tool" id="tool">
+    <div class="main">
+      <div class="tabs" role="tablist" aria-label="Deux façons de trouver une palette">
+        <button type="button" role="tab" id="tab-make" data-mode="make" aria-controls="make" aria-selected="true">Votre couleur</button>
+        <button type="button" role="tab" id="tab-browse" data-mode="browse" aria-controls="browse" aria-selected="false" tabindex="-1">Ma sélection de 121 palettes</button>
+      </div>
+
+      <div class="panel" id="make" role="tabpanel" aria-labelledby="tab-make">
+        <h2>Choisissez votre couleur</h2>
+        <p class="note">Touchez le carré pour choisir une couleur, ou saisissez un code.</p>
+        <div class="colour">
+          <div><input type="color" id="picker" value="#7aa37f" aria-label="Sélecteur de couleur"><input type="text" id="hex" value="#7AA37F" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code couleur"></div>
+          <div><button type="button" class="btn line small" id="shuffle">Au hasard</button><button type="button" class="btn line small" id="reset">Réinitialiser</button></div>
+        </div>
+        <p class="bad" id="bad" role="alert" hidden>Ce code ne fonctionne pas. Un code couleur compte six caractères, par exemple #7AA37F.</p>
+        <div class="starters"><p class="note">Ou partez de l’une de ces couleurs</p><div class="dots" id="starters"></div></div>
+        <h2>Choisissez un style</h2>
+        <p class="note">Les petites bandes utilisent déjà votre couleur.</p>
+        <div class="cards" id="styles"><button type="button" class="take" id="take" hidden>Voir une autre version</button></div>
+      </div>
+
+      <div class="panel" id="browse" role="tabpanel" aria-labelledby="tab-browse" hidden>
+        <h2>Trouvez une palette</h2>
+        <p class="note">Avec cette couleur</p>
+        <div class="fams" id="fams"></div>
+        <div class="filters">
+          <label>Style<select id="f-mood"><option value="">Tous</option></select></label>
+          <label>Saison<select id="f-season"><option value="">Toutes</option></select></label>
+          <label>Type<select id="f-era"><option value="">Tous</option></select></label>
+        </div>
+        <div class="found"><span id="count" role="status"></span><button type="button" class="linkish" id="clear" hidden>Effacer les filtres</button></div>
+        <p id="none" hidden>Aucune palette ne correspond. Enlevez l’un des filtres.</p>
+        <ul class="cards" id="list"></ul>
+        <button type="button" class="btn line" id="show-more">Afficher plus de palettes</button>
+      </div>
+      <noscript><p>Cet outil a besoin de JavaScript. Merci de l’activer dans votre navigateur.</p></noscript>
+    </div>
+
+    <div class="side">
+      <div class="table" id="table"></div>
+      <div class="stick"><div id="strip"></div><div class="named"><span id="name"></span><button type="button" id="more-info" aria-controls="details"></button></div></div>
+      <div id="details" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="two">
+    <img src="../images/envelope.jpg" width="1000" height="1081" loading="lazy" alt="Une enveloppe vert foncé avec une fleur en tissu blanc et de petites perles">
+    <div>
+      <h2>Un détail de mon mariage</h2>
+      <div class="rule"></div>
+      <p>Nos enveloppes étaient vert foncé, et nos menus aussi.</p>
+      <a class="btn line" href="#c=2f4a38&amp;a=romantic">Ouvrir une palette en vert foncé</a>
+    </div>
+  </section>
+
+  <section class="guide">
+    <div>
+      <p class="label">Le guide</p>
+      <h2 lang="en">Your Personal Wedding Planning <em>Assistant</em></h2>
+      <div class="rule"></div>
+      <p>Un ebook pour organiser votre mariage avec un assistant IA. Il commence par apprendre à l’IA qui vous êtes et à quoi ressemblera votre mariage.</p>
+      <p>Le guide est actuellement disponible en anglais. L’édition française est en préparation.</p>
+      <a class="btn" href="https://www.theresourcefulbride.com/fr/#ebook">Obtenir le guide</a>
+      <p>Vous préférez construire votre système à deux, en direct sur Zoom ? <a href="https://www.theresourcefulbride.com/fr/#powerhour">Découvrir la Bridal AI Power Hour</a></p>
+    </div>
+    <img src="../images/book-cover.jpg" width="760" height="1076" loading="lazy" alt="Couverture de l’ebook Your Personal Wedding Planning Assistant">
+  </section>
+</main>
+
+<footer>
+  <div class="end"><p>Enfin, un plan.</p><a class="btn" href="https://www.theresourcefulbride.com/fr/#ebook">Obtenir le guide</a></div>
+  <ul class="foot">
+    <li><a href="https://www.theresourcefulbride.com/fr/#templates">Modèles</a></li>
+    <li><a href="https://www.theresourcefulbride.com/fr/#powerhour">Power Hour</a></li>
+    <li><a href="#top">Palettes</a></li>
+    <li><a href="https://www.theresourcefulbride.com/fr/#bingo">Bingo photo</a></li>
+    <li><a href="https://www.etsy.com/shop/ResourcefulBrides" target="_blank" rel="noopener">Boutique Etsy</a></li>
+    <li><a href="https://www.theresourcefulbride.com/fr/#about">À propos</a></li>
+    <li><a href="https://www.theresourcefulbride.com/fr/#ebook">Le guide</a></li>
+    <li><a href="https://www.instagram.com/theresourcefulbride" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+  <div class="legal">
+    <p>© 2026 <a href="https://www.theresourcefulbride.com/fr/">The Resourceful Bride</a> · <a href="mailto:theresourcefulbride@proton.me">Contact</a> · <a href="https://www.theresourcefulbride.com/fr/confidentialite.html">Politique de confidentialité</a></p>
+    <p><a href="../" lang="en">English</a> · Français · <a href="../de/" lang="de">Deutsch</a></p>
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+
+<script src="../data-fr.js?my8viu8n"></script>
+<script src="../app.js?my8viu8n"></script>
+</body>
+</html>
